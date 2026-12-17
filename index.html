@@ -50,7 +50,7 @@ sales:[],buys:[],logs:[],sms:[],tpl:'Dear {name}, we received {amount} on {date}
 let S,me=null,tab='dash',flt='',err='',ac='k',bk=0,hs='s',hq='',cs='k',cd=-1,kq='',km='',kt='b',pg='',cq='',cf='all',cso='due';
 function fixS(d){S=d||def();S.kh=S.kh||[];S.rn=S.rn||{houses:[],tenants:[],rem:{},tpl:'Dear {name}, we received house rent {amount} for {month} ({house}, {flat}). Remaining due: {due}. Thank you.',tpl2:'Dear {name}, your house rent {due} for {month} ({house}, {flat}) is still unpaid. Please pay as soon as possible.'};S.tpl2=S.tpl2||'Dear {name}, thank you for buying {product} (total {total}). Paid: {paid}, due: {due}. - Tahaj Traders';S.gw=S.gw||{on:0,prov:'BulkSMSBD',url:'',key:'',sid:'TahajTraders'};}
 let _l=null;try{_l=JSON.parse(localStorage.getItem('tt1'))}catch(e){}fixS(_l);
-const SB_URL='https://akwlwuhtfupsivpyxvlp.supabase.co',SB_KEY='sb_publishable_2x9PI70fzD6EKu7W7HWyGw_OCi9NQrc';
+const SB_URL='https://akwlwuhftuupsivpyxlp.supabase.co',SB_KEY='sb_publishable_2x9PI70fzD6EKu7W7HWyGw_OCi9NQrc';
 let sb=null,synced=false,_t=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){console.warn('Supabase unavailable',e)}
 const push=async()=>{if(!sb||!synced)return;try{const{error}=await sb.from('shop_data').upsert({id:1,data:S});if(error)console.warn('Supabase save failed',error.message)}catch(e){console.warn('Supabase save failed',e)}};
 const save=()=>{try{localStorage.setItem('tt1',JSON.stringify(S))}catch(e){}clearTimeout(_t);_t=setTimeout(push,700)};
